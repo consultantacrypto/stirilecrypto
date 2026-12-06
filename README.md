@@ -29,6 +29,26 @@ npx tsx scripts/unsubscribe-link.ts --id <subscriber-uuid>
 
 `--email` and `--all` only SELECT. They do not write. Confirmation is a POST on `/newsletter/dezabonare`; opening the link does not unsubscribe. Apply `supabase/abonati-unsubscribe.sql` by hand and set `NEWSLETTER_UNSUBSCRIBE_SECRET` before the flow can record anything. Details: [docs/newsletter-unsubscribe.md](docs/newsletter-unsubscribe.md).
 
+## Affiliate event tracking
+
+Anonymous first-party events for affiliate and wallet traffic: `view`, `click`, and `code_copy`. They record the partner, product, placement, article slug, page path, a random session id, and the landing-page UTM parameters. They do not record IP addresses, user agents, email addresses, or the affiliate URL.
+
+Both switches default to off. Nothing is sent or stored unless each value is exactly `true`:
+
+- `AFFILIATE_TRACKING_ENABLED` — server
+- `NEXT_PUBLIC_AFFILIATE_TRACKING_ENABLED` — browser, baked in at build time
+
+`supabase/sc-affiliate-events.sql` is not applied by the app, by CI, or by a deploy. It needs a separate go-ahead before either flag is turned on. The rollback is the comment at the bottom of that file:
+
+```sql
+BEGIN;
+DROP VIEW IF EXISTS public.sc_affiliate_click_daily;
+DROP TABLE IF EXISTS public.sc_affiliate_click_events;
+COMMIT;
+```
+
+With the flags off, the site does not call `/api/track/affiliate`. Turning the flags on for a Vercel Preview requires a new Preview deployment. Leave them unset in Production until the table exists.
+
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
 ## Learn More
