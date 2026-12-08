@@ -186,8 +186,7 @@ export function personAuthorJsonLd(key: PersonAuthorKey) {
     jobTitle: author.role,
     ...(key === 'daniel-mihai'
       ? {
-          description:
-            'Redactor și analist la Știrile Crypto; semnează știri și analize de piață crypto în limba română, cu accent pe Bitcoin, Ethereum și macroeconomie.',
+          description: 'Educator crypto și blockchain, arhitect Web3',
           knowsAbout: [
             'Bitcoin',
             'Ethereum',
