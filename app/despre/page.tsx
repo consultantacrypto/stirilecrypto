@@ -89,7 +89,7 @@ export default function AboutPage() {
                         Cine este Mihai Daniel
                     </h2>
                     <p>
-                        {'Mihai Daniel (Daniel Mihai) este redactorul Știrile Crypto și semnează analizele de piață de pe site. Face educație crypto în limba română pe YouTube, pe canalul '}
+                        {'Mihai Daniel (Daniel Mihai) este educator crypto și blockchain și arhitect Web3. Este redactorul Știrile Crypto și semnează analizele de piață de pe site. Face educație crypto în limba română pe YouTube, pe canalul '}
                         <a
                             href="https://www.youtube.com/@DanielMihaiCrypto"
                             target="_blank"
@@ -105,7 +105,7 @@ export default function AboutPage() {
                             className="text-blue-400 underline hover:text-blue-300"
                         >
                             dezbaterea Capital
-                        </a>{' „Evoluția pieței de criptomonede în România”. Consultanța 1-la-1 e separată de publicație și o găsești pe '}
+                        </a>{' «Evoluția pieței de criptomonede în România». Consultanța 1-la-1 e separată de publicație și o găsești pe '}
                         <a
                             href="https://www.mihaidaniel.ro/"
                             target="_blank"
@@ -113,10 +113,7 @@ export default function AboutPage() {
                             className="text-blue-400 underline hover:text-blue-300"
                         >
                             mihaidaniel.ro
-                        </a>{'. Profilul complet e pe '}
-                        <Link href="/autori/daniel-mihai" className="text-blue-400 underline hover:text-blue-300">
-                            pagina de autor
-                        </Link>.
+                        </a>.
                     </p>
                 </section>
             </div>
