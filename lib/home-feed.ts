@@ -10,5 +10,7 @@ export interface NewsFeedItem {
   category: string;
   image_url: string;
   dateLabel: string;
+  /** ISO publication time, when the feed row has one. Used for "acum N ore". */
+  publishedAt?: string | null;
   href: string;
 }

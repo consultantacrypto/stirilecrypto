@@ -1,0 +1,465 @@
+/*
+ * News desk. Content-sized: no vh/dvh. The market row is the only horizontal
+ * scroller, and it cannot widen the page. Motion is the LIVE dot only.
+ */
+
+.stage {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  padding-top: 0.85rem;
+}
+
+.stage[data-hero-known='true'][data-hero-mood='bullish'] {
+  background: linear-gradient(180deg, rgba(34, 197, 94, 0.08), transparent 8.5rem);
+  box-shadow: inset 0 2px 0 #22c55e;
+}
+
+.stage[data-hero-known='true'][data-hero-mood='bearish'] {
+  background: linear-gradient(180deg, rgba(239, 68, 68, 0.07), transparent 8.5rem);
+  box-shadow: inset 0 2px 0 #ef4444;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  min-width: 0;
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+}
+
+@media (min-width: 640px) {
+  .wrap {
+    padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+  }
+}
+
+.mast {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.9rem;
+  min-height: 2.25rem;
+  margin-bottom: 0.85rem;
+}
+
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  color: #f4f5f7;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: #22c55e;
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+  animation: hero-live 1.8s ease-out infinite;
+}
+
+.slogan {
+  flex: 1 1 12rem;
+  margin: 0;
+  font-family: var(--font-space), sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: #fff;
+}
+
+.pillBull,
+.pillBear {
+  display: none;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.stage[data-hero-known='true'][data-hero-mood='bullish'] .pillBull {
+  display: inline-flex;
+  color: #bbf7d0;
+  border-color: rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.12);
+}
+
+.stage[data-hero-known='true'][data-hero-mood='bearish'] .pillBear {
+  display: inline-flex;
+  color: #fecaca;
+  border-color: rgba(239, 68, 68, 0.45);
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.seo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.seo h2 {
+  margin: 0;
+  color: #a1a1aa;
+  font-family: var(--font-space), sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.seo p {
+  margin: 0;
+  color: #71717a;
+  font-size: 0.78rem;
+}
+
+.seo a {
+  color: #d4d4d8;
+  text-underline-offset: 3px;
+}
+
+.stories {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .stories {
+    grid-template-columns: minmax(0, 1.45fr) minmax(16rem, 0.72fr);
+    gap: 1.75rem;
+    align-items: start;
+  }
+}
+
+.lead {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.lead:focus-visible,
+.side a:focus-visible,
+.marketLink:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+.figure {
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.kicker {
+  color: #e4c48a;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.leadTitle {
+  margin: 0.3rem 0 0;
+  color: #fff;
+  font-family: var(--font-space), sans-serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 639px) {
+  .slogan {
+    flex-basis: 100%;
+  }
+}
+
+@media (min-width: 640px) {
+  .leadTitle {
+    font-size: 1.85rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .leadTitle {
+    font-size: 2.35rem;
+  }
+}
+
+.leadTitle,
+.sideTitle {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.leadTitle {
+  -webkit-line-clamp: 4;
+}
+
+.excerpt {
+  margin: 0.45rem 0 0;
+  color: #a1a1aa;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+}
+
+.when {
+  display: block;
+  margin-top: 0.45rem;
+  color: #71717a;
+  font-size: 0.75rem;
+}
+
+.side {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.side a {
+  display: flex;
+  min-width: 0;
+  min-height: 4.25rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: inherit;
+  text-decoration: none;
+}
+
+.sideTitle {
+  color: #f4f5f7;
+  font-family: var(--font-space), sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  -webkit-line-clamp: 2;
+}
+
+.side a:hover .sideTitle {
+  color: #fff;
+}
+
+.pulse {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.25rem;
+  min-height: 2.75rem;
+  margin-top: 1rem;
+}
+
+.fear {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.gauge {
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  transform: rotate(-90deg);
+}
+
+.gaugeTrack {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 3.5;
+}
+
+.gaugeValue {
+  fill: none;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.fear[data-band='fear'] .gaugeValue { stroke: #f87171; }
+.fear[data-band='neutral'] .gaugeValue { stroke: #e4c48a; }
+.fear[data-band='greed'] .gaugeValue { stroke: #4ade80; }
+
+.fearCopy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.fearValue {
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.metaLabel {
+  color: #71717a;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.stat {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.stat strong {
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.strip {
+  display: flex;
+  gap: 0.5rem;
+  min-width: 0;
+  max-width: 100%;
+  margin-top: 0.85rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.strip::-webkit-scrollbar {
+  display: none;
+}
+
+.marketLink,
+.coin {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+.marketLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 4.25rem;
+  padding-right: 0.35rem;
+  white-space: nowrap;
+  color: #93c5fd;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.coin {
+  display: flex;
+  width: 9.6rem;
+  min-height: 4.25rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.15rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.85rem;
+  background: #12141a;
+  padding: 0.45rem 0.7rem 0.4rem;
+}
+
+.coinTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.symbol {
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.changeUp { color: #4ade80; }
+.changeDown { color: #f87171; }
+.changeFlat { color: #a1a1aa; }
+
+.changeUp,
+.changeDown {
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.price {
+  color: #e4e4e7;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.spark {
+  display: block;
+  width: 100%;
+  height: 22px;
+}
+
+.spark line,
+.spark polyline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+@media (min-width: 1180px) {
+  .strip {
+    overflow: visible;
+  }
+
+  .coin {
+    width: auto;
+    flex: 1 1 0;
+  }
+}
+
+@keyframes hero-live {
+  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); }
+  70% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    animation: none;
+    box-shadow: none;
+  }
+}
