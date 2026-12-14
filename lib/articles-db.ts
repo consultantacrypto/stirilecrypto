@@ -37,6 +37,7 @@ function rowToFeedItem(row: FeedRow): NewsFeedItem {
     category: row.category,
     image_url: resolveImageUrl(row),
     dateLabel: formatArticleDate(articlePublicationIso(row.published_at, row.created_at)),
+    publishedAt: articlePublicationIso(row.published_at, row.created_at),
     href: pulse ? `/market-pulse/${row.slug}` : `/stiri/${row.slug}`,
   };
 }

@@ -44,9 +44,12 @@ function NewsCard({ item, priority, eager = false }: { item: NewsFeedItem; prior
 export default function HomeNewsGrid({
   initialItems,
   initialHasMore,
+  priorityCount = 2,
 }: {
   initialItems: NewsFeedItem[];
   initialHasMore: boolean;
+  /** How many leading cards preload. The homepage hero already prioritizes the lead image. */
+  priorityCount?: number;
 }) {
   const [items, setItems] = useState(initialItems);
   const [hasMore, setHasMore] = useState(initialHasMore);
@@ -105,7 +108,7 @@ export default function HomeNewsGrid({
     <>
       <div className="mt-6 grid grid-cols-1 gap-8 pt-2 md:grid-cols-2 lg:grid-cols-3 lg:gap-10">
         {first.map((item, index) => (
-          <NewsCard key={item.id} item={item} priority={index < 2} />
+          <NewsCard key={item.id} item={item} priority={index < priorityCount} />
         ))}
       </div>
 

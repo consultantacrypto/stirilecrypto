@@ -27,4 +27,4 @@ export function heroMoodFromChange(change24h: number | null): HeroMood {
  * Client navigations are handled separately.
  */
 export const HERO_MOOD_BOOT =
-  '(function(){try{var q=new URLSearchParams(location.search).get("hero");var mood=q==="bull"?"bullish":q==="bear"?"bearish":"";var el=document.currentScript&&document.currentScript.parentElement;if(el&&mood)el.setAttribute("data-hero-mood",mood);}catch(e){}})();';
+  '(function(){try{var q=new URLSearchParams(location.search).get("hero");var mood=q==="bull"?"bullish":q==="bear"?"bearish":"";var el=document.currentScript&&document.currentScript.parentElement;if(el&&mood){el.setAttribute("data-hero-mood",mood);el.setAttribute("data-hero-known","true");}}catch(e){}})();';

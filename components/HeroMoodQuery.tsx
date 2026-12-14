@@ -10,8 +10,15 @@ function applyHeroQuery() {
   const stage = document.querySelector(STAGE);
   if (!stage) return;
   const forced = heroMoodFromQuery(new URLSearchParams(window.location.search).get('hero'));
+  if (forced) {
+    stage.setAttribute('data-hero-mood', forced);
+    stage.setAttribute('data-hero-known', 'true');
+    return;
+  }
   const source = stage.getAttribute('data-hero-source');
-  stage.setAttribute('data-hero-mood', forced ?? source ?? 'bullish');
+  const known = stage.getAttribute('data-hero-known-source');
+  if (source) stage.setAttribute('data-hero-mood', source);
+  if (known) stage.setAttribute('data-hero-known', known);
 }
 
 /** Keeps `?hero=bull|bear` applied after hydration and client navigations. */
@@ -22,8 +29,11 @@ export default function HeroMoodQuery() {
     applyHeroQuery();
     return () => {
       const stage = document.querySelector(STAGE);
-      const source = stage?.getAttribute('data-hero-source');
-      if (stage && source) stage.setAttribute('data-hero-mood', source);
+      if (!stage) return;
+      const source = stage.getAttribute('data-hero-source');
+      const known = stage.getAttribute('data-hero-known-source');
+      if (source) stage.setAttribute('data-hero-mood', source);
+      if (known) stage.setAttribute('data-hero-known', known);
     };
   }, [hero]);
 

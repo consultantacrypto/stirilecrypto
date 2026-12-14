@@ -9,7 +9,7 @@ import {
   heroMoodFromQuery,
 } from './hero-mood';
 
-function forceAfterBoot(search: string): string | undefined {
+function forceAfterBoot(search: string): Map<string, string> {
   const attrs = new Map<string, string>();
   const stage = {
     setAttribute(name: string, value: string) {
@@ -22,7 +22,7 @@ function forceAfterBoot(search: string): string | undefined {
     document: { currentScript: { parentElement: stage } },
   });
   vm.runInContext(HERO_MOOD_BOOT, context);
-  return attrs.get('data-hero-mood');
+  return attrs;
 }
 
 describe('homepage hero mood', () => {
@@ -47,11 +47,12 @@ describe('homepage hero mood', () => {
   });
 
   it('applies the preview query before paint and ignores anything else', () => {
-    assert.equal(forceAfterBoot('?hero=bull'), 'bullish');
-    assert.equal(forceAfterBoot('?hero=bear'), 'bearish');
-    assert.equal(forceAfterBoot('?hero=bear&utm_source=x'), 'bearish');
-    assert.equal(forceAfterBoot('?hero=bullish'), undefined);
-    assert.equal(forceAfterBoot(''), undefined);
-    assert.equal(forceAfterBoot('?x=1'), undefined);
+    assert.equal(forceAfterBoot('?hero=bull').get('data-hero-mood'), 'bullish');
+    assert.equal(forceAfterBoot('?hero=bull').get('data-hero-known'), 'true');
+    assert.equal(forceAfterBoot('?hero=bear').get('data-hero-mood'), 'bearish');
+    assert.equal(forceAfterBoot('?hero=bear&utm_source=x').get('data-hero-mood'), 'bearish');
+    assert.equal(forceAfterBoot('?hero=bullish').get('data-hero-mood'), undefined);
+    assert.equal(forceAfterBoot('').size, 0);
+    assert.equal(forceAfterBoot('?x=1').size, 0);
   });
 });
