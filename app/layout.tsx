@@ -8,6 +8,7 @@ import { rssAlternateTypes } from "@/lib/rss-alternate";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { Analytics } from "@vercel/analytics/next";
 import { deploymentEnv } from "@/lib/analytics";
+import { SEARCH_FORM_TRACKING_SCRIPT } from "@/lib/search-form-tracking";
 
 const spaceGrotesk = Space_Grotesk({ 
   subsets: ["latin"],
@@ -104,6 +105,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `window.__SC_VERCEL_ENV=${JSON.stringify(vercelEnv)};`,
           }}
+        />
+        <script
+          dangerouslySetInnerHTML={{ __html: SEARCH_FORM_TRACKING_SCRIPT }}
         />
         {vercelEnv === 'production' ? (
           <>
